@@ -1,0 +1,58 @@
+{% load static ui %}<!doctype html>
+<html lang="en" data-spacing="{% if user.compact %}compact{% else %}regular{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ section|default:"Sign in" }} · Daymark</title>
+  <link rel="icon" href="{% static 'desk/mark.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'desk/style.css' %}">
+  <link rel="stylesheet" href="{% static 'desk/account.css' %}">
+  <link id="night-mode" rel="stylesheet" href="{% static 'desk/night.css' %}" media="{% if user.theme == 'dark' %}screen{% elif user.theme == 'system' %}screen and (prefers-color-scheme: dark){% else %}not all{% endif %}">
+  <script defer src="{% static 'desk/app.js' %}"></script>
+</head>
+<body>
+{% block body %}
+<a class="skip" href="#content">Skip to content</a>
+<div class="scrim" data-close></div>
+<aside id="sidebar">
+  <div class="spread">
+    {% include "desk/brand.html" %}
+    <button type="button" class="square mobile" data-close aria-label="Close navigation">{% icon 'cross' %}</button>
+  </div>
+  <nav aria-label="Main navigation" id="workspace-nav">
+    <p class="eyebrow">Workspace</p>
+    <a {% if section == "Overview" %}aria-current="page"{% endif %} href="{% url 'home' %}">{% icon 'grid' %} Overview</a>
+    <a {% if section == "Tasks" %}aria-current="page"{% endif %} href="{% url 'tasks' %}">{% icon 'tasks' %} Tasks</a>
+    <a {% if section == "My leave" %}aria-current="page"{% endif %} href="{% url 'leaves' %}">{% icon 'leaf' %} My leave</a>
+    <a {% if section == "Calendar" %}aria-current="page"{% endif %} href="{% url 'calendar' %}">{% icon 'calendar' %} Calendar</a>
+    <a {% if section == "Attendance" %}aria-current="page"{% endif %} href="{% url 'attendance' %}">{% icon 'clock' %} Attendance</a>
+    <a {% if section == "Analytics" %}aria-current="page"{% endif %} href="{% url 'analytics' %}">{% icon 'chart' %} Analytics</a>
+    <a {% if section == "Predictions" %}aria-current="page"{% endif %} href="{% url 'predictions' %}">{% icon 'prediction' %} Predictions</a>
+    <p class="eyebrow">Team</p>
+    {% if user.is_superuser %}<a {% if section == "Registrations" %}aria-current="page"{% endif %} href="{% url 'registrations' %}">{% icon 'user' %} Registrations {% if registration_count %}<span class="bubble">{{ registration_count }}</span>{% endif %}</a>{% endif %}
+    {% if user.can_manage %}<a {% if section == "Approvals" %}aria-current="page"{% endif %} href="{% url 'approvals' %}">{% icon 'check' %} Approvals {% if pending_count %}<span class="bubble">{{ pending_count }}</span>{% endif %}</a>{% endif %}
+    <a {% if section == "People" %}aria-current="page"{% endif %} href="{% url 'people' %}">{% icon 'team' %} People</a>
+    {% if user.is_superuser %}<a href="{% url 'admin:index' %}">{% icon 'shield' %} Administration</a>{% endif %}
+  </nav>
+  <div class="lower">
+    <a href="{% url 'profile' %}" class="identity" title="My profile" {% if section == "My profile" %}aria-current="page"{% endif %}><span class="avatar">{{ user.initials }}</span><div><strong>{{ user.name }}</strong><small>{{ user.role }}</small></div>{% icon 'right' %}</a>
+    <a class="settings-link" {% if section == "Settings" or section == "Change password" %}aria-current="page"{% endif %} href="{% url 'settings' %}">{% icon 'settings' %} Settings</a>
+  </div>
+</aside>
+<div class="workspace">
+  <header>
+    <div class="inline"><button type="button" class="square mobile" id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">{% icon 'menu' %}</button>
+    <h1>{{ section|default:"Change password" }}</h1></div>
+    <div class="inline top-actions">
+      <a class="muted inline today" href="{% url 'calendar' %}">{% icon 'calendar' %} {{ today|date:"l, j M Y" }}</a>
+      <a class="round" href="{% url 'settings' %}" aria-label="Account settings" title="Settings">{% icon 'settings' %}</a>
+    </div>
+  </header>
+  <main id="content">
+    {% for message in messages %}<div role="status" class="flash {{ message.tags }}">{{ message }} <button class="square" aria-label="Dismiss" data-dismiss>{% icon 'cross' %}</button></div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+</body>
+</html>

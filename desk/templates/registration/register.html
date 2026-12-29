@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% load ui %}
+{% block body %}
+<main class="login signup">
+  <section class="signin">
+    {% include 'desk/brand.html' %}
+    <div><h1>Create account</h1><p class="muted">Your administrator will review your details and assign a manager before you can sign in.</p></div>
+    <form method="post" class="stack">{% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="pair">
+        {% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}
+      </div>
+      <small>Use a unique username. Choose a password of at least 8 characters that is hard to guess.</small>
+      <button class="btn primary">Submit registration {% icon "arrow" %}</button>
+    </form>
+    <a class="link" href="{% url 'login' %}">{% icon 'back' %} Back to sign in</a>
+  </section>
+  <div class="scenery" aria-hidden="true"></div>
+</main>
+{% endblock %}

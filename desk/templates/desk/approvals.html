@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="stack">
+  <div class="tabs"><a {% if not history %}class="active"{% endif %} href="{% url 'approvals' %}">Pending ({{ pending_count|default:0 }})</a><a {% if history %}class="active"{% endif %} href="?view=history">History</a></div>
+  <section class="panel">
+    <div class="heading"><h2>{% if history %}Past decisions and cancellations{% else %}Requests for review{% endif %}</h2></div>
+    {% include "desk/leave_rows.html" with reviewing=True %}
+  </section>
+</div>
+{% endblock %}

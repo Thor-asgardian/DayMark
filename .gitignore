@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env
+.local-key
+staticfiles/
+.vscode/
+.idea/
+.DS_Store
+.ruff_cache/
+
+learning/local.json
+learning/*.tmp
+.ml/

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% load ui %}
+{% block content %}
+<div class="stack">
+  {% include 'desk/period.html' %}
+  <div class="metrics">
+    <article class="panel metric annual"><strong>Tasks completed</strong><div class="number">{{ totals.done|default:0 }} <span>of {{ totals.tasks|default:0 }} due</span></div><small>{{ percent }}% completion</small></article>
+    <article class="panel metric personal"><strong>Hours recorded</strong><div class="number">{{ work_time }}</div><small>{{ totals.days|default:0 }} check-in{{ totals.days|default:0|pluralize }}</small></article>
+    <article class="panel metric sick"><strong>Approved leave</strong><div class="number">{{ totals.leave|default:0 }} <span>days</span></div><small>Working days only</small></article>
+    <article class="panel metric late"><strong>Overdue tasks</strong><div class="number">{{ totals.overdue|default:0 }}</div><small>Open past the due date</small></article>
+  </div>
+  <div class="pair">
+    <section class="panel padded stack">
+      <h2>Task status</h2>
+      {% for bar in bars %}
+      <div class="barrow"><div class="spread"><strong>{{ bar.label }}</strong><span>{{ bar.count }} · {{ bar.percentage }}%</span></div>
+        <div class="track"><div class="bar {{ bar.status }}" style="width:{{ bar.percentage }}%"></div></div>
+      </div>
+      {% endfor %}
+    </section>
+    <section class="panel padded stack">
+      <div><h2>Deadlines during leave <span class="count">{{ coverage|length }}</span></h2>
+      <small>Open tasks due on an approved working day off.</small></div>
+      {% for task in coverage %}
+        <a class="spread row conflict" href="{% url 'task_detail' task.pk %}"><div><strong>{{ task.title }}</strong><small>{{ task.assignee.name }} · {{ task.due|date:"j M" }}</small></div>{% icon 'right' %}</a>
+      {% empty %}<div class="info inline">{% icon 'check' %} No conflicts for this month.</div>{% endfor %}
+    </section>
+  </div>
+  <section class="panel"><div class="heading"><h2>{% if team %}Team breakdown{% else %}Monthly summary{% endif %}</h2></div>
+    <div class="tablewrap"><table class="report">
+      <thead><tr><th>Employee</th><th>Due</th><th>Done</th><th>Overdue</th><th>Hours</th><th>Leave days</th><th>Conflicts</th></tr></thead>
+      <tbody>{% for r in rows %}<tr><th scope="row">{{ r.person.name }}</th><td>{{ r.tasks }}</td><td>{{ r.done }}</td><td>{{ r.overdue }}</td><td>{{ r.duration }}</td><td>{{ r.leave }}</td><td>{{ r.conflicts }}</td></tr>
+      {% empty %}<tr><td colspan="7">No active employees in this view.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <small>Tasks are grouped by due month and show current status. Hours include closed shifts. Approved leave counts weekdays excluding company holidays. {% if team %}Only currently active employees in your scope are included.{% endif %}</small>
+</div>
+{% endblock %}

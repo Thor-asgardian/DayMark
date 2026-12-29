@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="settings-page stack">
+  <section class="panel account-header">
+    <div class="account-person">
+      <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
+      <div>
+        <h2>{{ user.name }}</h2>
+        <p class="muted">{{ user.role }}{% if user.department %} · {{ user.department }}{% endif %}</p>
+        <small>@{{ user.username }}</small>
+      </div>
+    </div>
+    <div class="account-actions">
+      <a class="btn" href="{% url 'profile' %}">{% icon "edit" %} Edit profile</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+        <button type="submit" class="btn danger">{% icon "out" %} Sign out</button>
+      </form>
+    </div>
+  </section>
+  <form method="post" id="preferences" class="panel">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="pref-grid">
+      <section class="pref-group stack">
+        <h2 class="inline"><span class="pref-symbol">{% icon 'display' %}</span> Appearance</h2>
+        <fieldset class="theme-picker">
+          <legend>Colour theme</legend>
+          <div class="theme-options">
+            {% for radio in form.theme %}
+            <label class="theme-choice">
+              <span class="swatch swatch-{{ radio.data.value }}" aria-hidden="true"><i></i><b></b><em></em></span>
+              <span class="theme-label">{{ radio.tag }} {{ radio.choice_label }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {{ form.theme.errors }}
+        </fieldset>
+        <label class="spread density">
+          <span>Compact layout<small>Use less space between links, cards and rows.</small></span>
+          {{ form.compact }}
+        </label>
+      </section>
+      <section class="pref-group stack">
+        <h2 class="inline"><span class="pref-symbol">{% icon 'sliders' %}</span> Workspace</h2>
+        <label>{{ form.start_page.label }}{{ form.start_page }}{{ form.start_page.errors }}</label>
+        <label>{{ form.week_start.label }}{{ form.week_start }}{{ form.week_start.errors }}
+          <small>Applies to Overview and Calendar.</small>
+        </label>
+      </section>
+    </div>
+    <div class="pref-save spread wrap">
+      <small id="save-hint" role="status">These settings apply only to your account.</small>
+      <div class="inline wrap">
+        <button type="reset" class="btn" hidden id="discard">Discard</button>
+        <button type="submit" class="btn primary">{% icon 'check' %} Save changes</button>
+      </div>
+    </div>
+  </form>
+  <section class="panel security-row spread wrap">
+    <div class="inline">
+      <span class="pref-symbol">{% icon 'lock' %}</span>
+      <div><h3>Password</h3><small>Update your password while staying signed in here.</small></div>
+    </div>
+    <a class="btn" href="{% url 'password_change' %}">Change password {% icon 'right' %}</a>
+  </section>
+</div>
+{% endblock %}

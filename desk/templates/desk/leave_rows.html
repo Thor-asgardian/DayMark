@@ -1,0 +1,10 @@
+{% load ui %}
+{% for leave in items %}
+<a class="leaverow row" href="{% if reviewing %}{% url 'review' leave.pk %}{% else %}{% url 'leave_detail' leave.pk %}{% endif %}">
+  <div><strong>{% if reviewing %}{{ leave.employee.name }}{% else %}{{ leave.get_kind_display }}{% endif %}</strong>
+    <small>{% if reviewing %}{{ leave.get_kind_display }} · {% endif %}{% include "desk/dates.html" %}</small></div>
+  <span class="duration">{{ leave.days }} day{{ leave.days|pluralize }}</span>
+  <span class="badge {{ leave.status }}">{{ leave.get_status_display }}</span>
+  {% icon "right" %}
+</a>
+{% empty %}<p class="empty">No requests to show.</p>{% endfor %}

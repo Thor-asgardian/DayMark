@@ -1,0 +1,10 @@
+{% load ui %}
+<div class="balances">
+{% for b in balances %}
+  <article class="panel balance {{ b.kind }}">
+    <div><strong>{{ b.label }}</strong><div class="number">{{ b.left }} <span>/ {{ b.total }} days</span></div>
+    <small>{% if b.pending %}{{ b.pending }} pending{% else %}Available{% endif %}</small></div>
+    <div class="ring" style="--value:{{ b.percent }}%" aria-hidden="true">{% if b.kind == 'annual' %}{% icon "leaf" %}{% elif b.kind == 'sick' %}{% icon "plus" %}{% else %}{% icon "user" %}{% endif %}</div>
+  </article>
+{% endfor %}
+</div>

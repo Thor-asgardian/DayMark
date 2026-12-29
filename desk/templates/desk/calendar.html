@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="spread heading wrap">
+  <a class="btn" href="{% url 'calendar' %}">Today</a>
+  <a class="btn primary" href="{% url 'request_leave' %}">{% icon 'plus' %} Request leave</a>
+</div>
+<section class="panel calendar">{% include "desk/month.html" %}</section>
+<p class="muted caption">The team can see approved absences. Your leave type, reason and pending requests are private to you and authorised reviewers.</p>
+{% endblock %}

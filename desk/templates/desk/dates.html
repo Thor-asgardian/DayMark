@@ -1,0 +1,1 @@
+{% if leave.start == leave.end %}{{ leave.start|date:"j M Y" }}{% else %}{{ leave.start|date:"j M" }} – {{ leave.end|date:"j M Y" }}{% endif %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load ui %}
+{% block body %}
+<main class="login">
+  <section class="signin">
+    {% include "desk/brand.html" %}
+    <div><h1>Welcome back</h1><p class="muted">Sign in to manage your tasks and leave.</p></div>
+    {% for message in messages %}<div class="info" role="status">{{ message }}</div>{% endfor %}
+    <form method="post" class="stack">{% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>Username {{ form.username }}{{ form.username.errors }}</label>
+      <label>Password {{ form.password }}{{ form.password.errors }}</label>
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn primary">Sign in {% icon 'arrow' %}</button>
+    </form>
+    <div class="inline wrap"><small>New to Daymark?</small><a class="link" href="{% url 'register' %}">Create account {% icon "arrow" %}</a></div>
+  </section>
+  <div class="scenery" aria-hidden="true"></div>
+</main>
+{% endblock %}

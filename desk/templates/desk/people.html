@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="spread heading"><h2>Team directory <span class="count">{{ people|length }}</span></h2>{% if user.is_superuser %}<a class="btn primary" href="{% url 'admin:desk_user_add' %}">{% icon 'plus' %} Add employee</a>{% endif %}</div>
+<div class="board">
+  {% for person in people %}
+  <section class="panel personcard">
+    <div class="inline"><span class="avatar a{{ person.pk|divisibleby:2 }}">{{ person.initials }}</span>
+    <div><h3>{{ person.name }}</h3><small>{{ person.title|default:person.role }}</small></div></div>
+    <div class="separated"><small>Department</small>{{ person.department|default:"Unassigned" }}</div>
+    <div><small>Reports to</small>{{ person.manager.name|default:"—" }}</div>
+    {% if person.email %}<a class="link" href="mailto:{{ person.email }}">{{ person.email }}</a>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

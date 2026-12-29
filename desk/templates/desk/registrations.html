@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load ui %}
+{% block content %}
+<div class="stack">
+  <div class="tabs"><a {% if not history %}class="active"{% endif %} href="{% url 'registrations' %}">Pending ({{ registration_count|default:0 }})</a><a {% if history %}class="active"{% endif %} href="?view=history">History</a></div>
+  <section class="panel">
+    <div class="heading"><h2>{% if history %}Reviewed registrations{% else %}Employee registrations{% endif %}</h2></div>
+    {% for entry in items %}
+    <a class="row spread" href="{% url 'registration_detail' entry.pk %}">
+      <div><strong>{{ entry.user.name }}</strong><small>{{ entry.user.username }} · {{ entry.user.department }} · {{ entry.created_at|date:'j M Y' }}</small></div>
+      <span class="inline"><span class="badge {{ entry.status }}">{{ entry.get_status_display }}</span>{% icon "right" %}</span>
+    </a>
+    {% empty %}<p class="empty">{% if history %}No decisions yet.{% else %}No pending registrations. New requests appear here when employees create an account.{% endif %}</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

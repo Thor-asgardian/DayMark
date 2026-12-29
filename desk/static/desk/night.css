@@ -1,0 +1,200 @@
+/* Loaded for the signed-in account's selected screen theme. Printed reports stay light. */
+:root {
+  color-scheme: dark;
+  --canvas: #101b19;
+  --paper: #192a26;
+  --ink: #edf7f2;
+  --line: #334a43;
+  --muted: #aec2bb;
+  --green: #8fdbb9;
+  --deep: #c2f1d9;
+  --mint: #23473b;
+  --red: #ff9d94;
+}
+aside,
+header,
+.btn,
+.skip,
+.ring .icon,
+.tabs a.active {
+  background: var(--paper);
+}
+.brand,
+.round,
+.square,
+.settings-link,
+nav a {
+  color: var(--ink);
+}
+.settings-link,
+.square,
+nav a,
+.eyebrow,
+.labels {
+  color: var(--muted);
+}
+input,
+select,
+textarea {
+  background: #132420;
+  border-color: #466057;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #9eb5ad;
+}
+.btn,
+.legend,
+.row {
+  border-color: var(--line);
+}
+.btn.primary,
+.bubble,
+.date.now {
+  color: #0d3125;
+  background: var(--green);
+  border-color: var(--green);
+}
+.btn.primary:hover {
+  background: #b0e6cb;
+}
+.btn:hover,
+.square:hover,
+.round:hover,
+.identity:hover,
+.settings-link:hover,
+nav a:hover,
+.tabs a:hover,
+a.row:hover,
+.report tbody tr:hover {
+  background: #29463c;
+  color: var(--deep);
+}
+.btn.danger {
+  border-color: #754d49;
+  color: var(--red);
+}
+.btn.danger:hover,
+.error,
+.errorlist {
+  background: #492a29;
+  color: var(--red);
+}
+.labels,
+.report thead,
+.big .outside,
+.big .weekend,
+.lane,
+.tabs,
+.track,
+.stem {
+  background: #12211e;
+}
+.count,
+.lane .count,
+.year {
+  background: #30473f;
+  color: #cde2d9;
+}
+.flash:not(.error),
+.info,
+.plan-score {
+  color: var(--deep);
+  background: var(--mint);
+}
+.warning-box,
+.lab-note {
+  color: #ffdc9d;
+  background: #433420;
+}
+.outside {
+  color: #7d968f;
+}
+.hero {
+  background-color: #1a362e;
+  background-image: url("hills-night.svg");
+}
+.hero h2,
+.hero p {
+  color: #f2fff6;
+}
+.annual,
+.low {
+  --tone: #80d7b3;
+  --soft: #244739;
+}
+.high,
+.late {
+  --tone: #ffa99f;
+}
+.medium,
+.metric.sick,
+.sick {
+  --tone: #f3bc79;
+  --soft: #533821;
+}
+.metric.personal,
+.personal {
+  --tone: #c5b4ff;
+  --soft: #403656;
+}
+.doing,
+.away {
+  --tone: #b2caff;
+  --soft: #243759;
+}
+.pending {
+  --tone: #e3acf0;
+  --soft: #442f4e;
+}
+.holiday {
+  --tone: #ffcf90;
+  --soft: #463723;
+}
+.done,
+.approved {
+  --tone: #9ceac7;
+  --soft: #214737;
+}
+.todo,
+.cancelled {
+  --tone: #c7dbd5;
+  --soft: #354840;
+}
+.rejected {
+  --tone: #ffaca4;
+  --soft: #512c2b;
+}
+.avatar:not(.account-person .avatar) {
+  background: var(--mint);
+  color: var(--deep);
+}
+.avatar.aTrue {
+  background: #403558;
+  color: #d2c5ff;
+}
+.avatar.aFalse {
+  background: #4a3926;
+  color: #ffcd9b;
+}
+.curve a {
+  color: var(--muted);
+}
+.curve a:is([aria-current], :hover, :focus) {
+  color: var(--deep);
+}
+.stem span {
+  background: #4f8576;
+}
+.density input:checked:before {
+  background: #143329;
+}
+@media (max-width: 670px) {
+  .hero:before {
+    background: linear-gradient(
+      #1a362e 0%,
+      #1a362e calc(100% - 140px),
+      transparent calc(100% - 50px)
+    );
+  }
+}

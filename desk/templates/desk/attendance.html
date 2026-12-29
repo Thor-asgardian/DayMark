@@ -1,0 +1,40 @@
+{% extends 'base.html' %}{% load ui %}
+{% block content %}
+<div class="stack">
+  {% include 'desk/period.html' %}
+  {% if not team %}
+  <section class="clockcard spread wrap no-print">
+    <div>
+      <div class="inline clocktitle">{% icon 'clock' %} TODAY · {{ today|date:"j M Y" }} · IST</div>
+      {% if active %}<h2>Checked in at {{ active.check_in|date:"H:i" }}</h2><p>Shift started {{ active.day|date:"j M Y" }}. Check out to record your hours.</p>
+      {% elif closed %}<h2>Shift complete · {{ closed.duration }}</h2><p>{{ closed.check_in|date:"H:i" }} – {{ closed.check_out|date:"H:i" }} · See you next working day.</p>
+      {% elif on_leave %}<h2>On approved leave</h2><p>Check-in is unavailable for this working day.</p>
+      {% else %}<h2>Ready to start your day?</h2><p>Check in when you start work and check out when you finish.</p>{% endif %}
+    </div>
+    {% if active or not closed and not on_leave %}
+      <form method="post" action="{% url 'clock' %}">{% csrf_token %}
+        {% if active %}<button name="action" value="out" class="btn">{% icon 'out' %} Check out</button>
+        {% else %}<button name="action" value="in" class="btn">{% icon 'clock' %} Check in</button>{% endif %}
+      </form>
+    {% endif %}
+  </section>
+  {% endif %}
+  <section class="panel">
+    <div class="spread heading wrap"><h2>Shift history <span class="count">{{ records|length }}</span></h2><strong>{{ work_time }} recorded</strong></div>
+    <div class="tablewrap">
+      <table class="report">
+        <thead><tr>{% if team %}<th>Employee</th>{% endif %}<th>Shift date</th><th>Check-in</th><th>Check-out</th><th>Duration</th></tr></thead>
+        <tbody>
+        {% for s in records %}
+          <tr>{% if team %}<th scope="row">{{ s.employee.name }}</th>{% endif %}<td>{{ s.day|date:"D, j M" }}</td>
+          <td>{{ s.check_in|date:"H:i" }}</td>
+          <td>{% if s.check_out %}{{ s.check_out|date:"H:i" }}{% if s.check_out|date:"Y-m-d" != s.check_in|date:"Y-m-d" %} · {{ s.check_out|date:"j M" }}{% endif %}{% else %}<span class="badge doing">Active</span>{% endif %}</td>
+          <td>{{ s.duration }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="empty">No shifts started this month.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <small>Times are in India Standard Time. One shift can start per day. Totals include only closed shifts and are grouped by check-in date.</small>
+</div>
+{% endblock %}

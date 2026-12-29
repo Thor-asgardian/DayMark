@@ -1,0 +1,10 @@
+initial,employee_change,expected,observed,result,comment_saved,conflict_shown
+todo,none,todo,todo,preserved,1,0
+todo,doing,doing,doing,preserved,0,1
+todo,done,done,done,preserved,0,1
+doing,todo,todo,todo,preserved,0,1
+doing,none,doing,doing,preserved,1,0
+doing,done,done,done,preserved,0,1
+done,todo,todo,todo,preserved,0,1
+done,doing,doing,doing,preserved,0,1
+done,none,done,done,preserved,1,0

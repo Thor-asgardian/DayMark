@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="stack lab">
+  <div class="spread wrap">
+    <div><h2>Will the task miss its deadline?</h2><p class="muted">Compare plans before assigning work. This calculator leaves your tasks unchanged.</p></div>
+    {% if user.can_manage %}<a class="btn primary" href="{% url 'new_task' %}">{% icon 'plus' %} Assign task</a>{% endif %}
+  </div>
+  {% if not data %}
+    <div class="warning-box" role="alert">Model unavailable. Check the selected model file and restart Daymark. Task assignment still works.</div>
+  {% else %}
+  <div class="lab-note">
+    <strong>{% if synthetic %}Synthetic data{% else %}Local history{% endif %}</strong>
+    <span>{% if synthetic %}Both models learned from simulated tasks. Use these scores for demonstrations only.{% else %}Models learned from eligible local task plans. Review the test results before interpreting a score.{% endif %}</span>
+  </div>
+  <div class="lab-layout">
+    <form class="panel padded stack" action="{% url 'predictions' %}" method="get">
+      <div class="spread"><h3>Task plan</h3><a class="link" href="{% url 'predictions' %}">Reset</a></div>
+      <div class="lab-fields">
+      {% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}
+      </div>
+      <small>Use 1–15 working days, 1–60 hours and 0–12 other open tasks.</small>
+      <button class="btn primary">Calculate risk {% icon "arrow" %}</button>
+    </form>
+    <section class="panel padded stack outlook" aria-label="Risk comparison">
+    {% if scores %}
+      <div class="spread wrap"><h3>Deadline risk</h3><span class="lab-chip">Scenario</span></div>
+      <div class="score-grid">
+        {% for s in scores %}
+        <article><div>{{ s.name }}</div><strong>{{ s.percent|floatformat:1 }}%</strong>
+          <small>{% if s.flag %}Flagged for review{% else %}Below review threshold{% endif %}</small>
+        </article>
+        {% endfor %}
+      </div>
+      <small>Each model flags a plan at 50% or above. Scores are estimates.</small>
+      {% if scores.0.flag != scores.1.flag %}<p class="lab-chip">The models disagree. Review the effort estimate and available time.</p>{% endif %}
+    {% else %}<p>Check the highlighted inputs to calculate a score.</p>{% endif %}
+    </section>
+  </div>
+  {% if curve %}
+  <section class="panel padded">
+    <div class="spread wrap"><h3>What if the deadline changes?</h3><small>Random Forest · other inputs held constant</small></div>
+    <div class="curve" aria-label="Select working days to compare risk">
+      {% for point in curve %}
+      <a {% if point.selected %}aria-current="true"{% endif %}
+         aria-label="{{ point.days }} working day{{ point.days|pluralize }}, {{ point.percent }}% estimated risk"
+         href="?workdays={{ point.days }}&amp;hours={{ form.cleaned_data.hours }}&amp;open_tasks={{ form.cleaned_data.open_tasks }}&amp;priority={{ form.cleaned_data.priority }}">
+        <span class="stem"><span style="height:{{ point.percent }}%"></span></span>
+        <b>{{ point.days }}</b>
+        <span class="tip">{{ point.percent|floatformat:1 }}%</span>
+      </a>
+      {% endfor %}
+    </div>
+    <small>Choose a bar to try that many working days. The dark bar shows your current plan.</small>
+  </section>
+  {% endif %}
+  <section class="panel">
+    <div class="heading"><h2>Model evaluation</h2><p class="muted">{{ data.training }} training tasks · {{ data.testing }} test tasks · {{ data.gap }} excluded at the date split</p></div>
+    <div class="tablewrap">
+      <table class="report">
+        <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>False alarms</th><th>Missed delays</th></tr></thead>
+        <tbody>{% for m in overview %}<tr><th scope="row">{{ m.name }}</th><td data-label="Accuracy">{{ m.accuracy|floatformat:1 }}%</td><td data-label="Precision">{{ m.precision|floatformat:1 }}%</td><td data-label="Recall">{{ m.recall|floatformat:1 }}%</td><td data-label="F1">{{ m.f1|floatformat:1 }}%</td><td data-label="False alarms">{{ m.fp }}</td><td data-label="Missed delays">{{ m.fn }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div class="row"><small>Test assignments start on {{ data.cutoff }}. Training deadlines fall before that date. The baseline always predicts the most common training outcome.</small></div>
+    <details class="row"><summary>How to read the results</summary>
+      <p>A delay means the task was never marked Completed by the end of its original due date. A later deadline edit does not change this target.</p>
+      <p>Precision measures how many alerts were correct. Recall measures how many delays were flagged. F1 balances the two. Undefined ratios display as zero.</p>
+      <p>Each model sees estimated hours, working days, priority and other open tasks. Neither model uses a name, attendance record, leave request or comment.</p>
+    </details>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

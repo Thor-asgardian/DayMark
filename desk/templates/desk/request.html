@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<a class="back" href="{% url 'leaves' %}">{% icon "back" %} My leave</a>
+<div class="split">
+<section class="panel padded stack">
+  <div><h2>Request leave</h2><p class="muted">Reviewed by {% if user.manager.is_active %}{{ user.manager.name }}{% else %}an administrator{% endif %}.</p></div>
+  <form method="post" class="stack" id="request-form">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>{{ form.kind.label }}{{ form.kind }}{{ form.kind.errors }}</label>
+    <div class="pair">
+      <label>{{ form.start.label }}{{ form.start }}{{ form.start.errors }}</label>
+      <label>{{ form.end.label }}{{ form.end }}{{ form.end.errors }}</label>
+    </div>
+    <div class="info" id="estimate" role="status">Select dates to calculate working days.</div>
+    <label>{{ form.reason.label }}{{ form.reason }}{{ form.reason.errors }}</label>
+    <div class="inline wrap"><button class="btn primary">Submit request {% icon "arrow" %}</button><a class="btn" href="{% url 'leaves' %}">Cancel</a></div>
+  </form>
+</section>
+<div class="stack">
+  <section class="panel">
+    <div class="heading"><h2>Available days <span id="year" class="year">{{ today.year }}</span></h2></div>
+    {% for b in balances %}<div class="spread row"><span>{{ b.label }}</span><strong data-balance="{{ b.kind }}">{{ b.left }} / {{ b.total }}</strong></div>{% endfor %}
+  </section>
+  <section class="panel padded"><h3>How days are counted</h3><ul class="instructions"><li>Both dates are included. Weekends and company holidays are free.</li><li>Pending requests reserve days until a decision is made.</li><li>Submit separate requests for different calendar years.</li></ul></section>
+</div>
+</div>
+{{ holidays|json_script:"holidays" }}{{ allowances|json_script:"allowances" }}
+{% endblock %}

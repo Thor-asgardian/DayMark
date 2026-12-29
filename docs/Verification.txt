@@ -1,0 +1,195 @@
+Daymark ML | Settings update verification | 29 December 2026
+
+The updated build passed 71 automated tests on Linux with Python 3.12,
+Django 5.2.20 and SQLite. The original ML report describes its original
+61-test run. Ten additional tests cover account preferences, the profile,
+calendar settings, changing passwords, access rules and signing out.
+
+Chromium checks
+The profile and Settings links stayed fixed during navigation scrolling
+at viewport sizes 1366x510, 1024x500, 390x524, 667x310 and 344x710.
+Desktop and mobile checks covered colour previews, discarding edits,
+saving preferences, switching between accounts, changing the first day
+of the week, editing the name, signing out and the chosen start page.
+Print styling remains independent of the on-screen colour theme.
+
+Upgrade checks
+Three test databases were copied and migrated. For each database the
+original fields and row counts in all desk tables matched. The earlier
+files retained their checksums. A second import into an occupied folder
+was refused. The Windows batch files were not executed on Windows.
+
+Daymark ML       151 sample records across 10 tables
+Daymark Final    148 sample records across 9 tables
+Daymark           50 sample records across 7 tables
+
+Updated test run
+
+test_approved_leave_blocks_clock_in (desk.test_final.AttendanceTests.test_approved_leave_blocks_clock_in) ... ok
+test_attendance_mutation_requires_post (desk.test_final.AttendanceTests.test_attendance_mutation_requires_post) ... ok
+test_database_rejects_duplicate_attendance (desk.test_final.AttendanceTests.test_database_rejects_duplicate_attendance) ... ok
+test_no_second_shift_or_unmatched_check_out (desk.test_final.AttendanceTests.test_no_second_shift_or_unmatched_check_out) ... ok
+test_open_shift_across_midnight (desk.test_final.AttendanceTests.test_open_shift_across_midnight) ... ok
+test_recorded_check_in_blocks_approval (desk.test_final.AttendanceTests.test_recorded_check_in_blocks_approval) ... ok
+test_server_clock_used_for_own_shift (desk.test_final.AttendanceTests.test_server_clock_used_for_own_shift) ... ok
+test_admin_approval_assigns_manager_and_enables_only_employee (desk.test_final.RegistrationTests.test_admin_approval_assigns_manager_and_enables_only_employee) ... ok
+test_admin_form_cannot_bypass_review (desk.test_final.RegistrationTests.test_admin_form_cannot_bypass_review) ... ok
+test_inactive_manager_and_missing_manager_block_approval (desk.test_final.RegistrationTests.test_inactive_manager_and_missing_manager_block_approval) ... ok
+test_only_administrator_can_decide (desk.test_final.RegistrationTests.test_only_administrator_can_decide) ... ok
+test_rejection_requires_note_and_prevents_late_approval (desk.test_final.RegistrationTests.test_rejection_requires_note_and_prevents_late_approval) ... ok
+test_signup_rejects_duplicate_email (desk.test_final.RegistrationTests.test_signup_rejects_duplicate_email) ... ok
+test_analytics_handles_first_and_last_day_and_closed_shifts (desk.test_final.ReportTests.test_analytics_handles_first_and_last_day_and_closed_shifts) ... ok
+test_csv_escapes_formula_prefix (desk.test_final.ReportTests.test_csv_escapes_formula_prefix) ... ok
+test_csv_scope_manager_employee_and_administrator (desk.test_final.ReportTests.test_csv_scope_manager_employee_and_administrator) ... ok
+test_deadline_alert_before_and_after_approval (desk.test_final.ReportTests.test_deadline_alert_before_and_after_approval) ... ok
+test_month_boundary_and_holiday_excluded (desk.test_final.ReportTests.test_month_boundary_and_holiday_excluded) ... ok
+test_missing_revision_cannot_overwrite (desk.test_final.RevisionTests.test_missing_revision_cannot_overwrite) ... ok
+test_old_comment_cannot_reopen_completed_task (desk.test_final.RevisionTests.test_old_comment_cannot_reopen_completed_task) ... ok
+test_old_edit_cannot_overwrite_a_manager_change (desk.test_final.RevisionTests.test_old_edit_cannot_overwrite_a_manager_change) ... ok
+test_stale_status_rejected_inside_transaction (desk.test_final.RevisionTests.test_stale_status_rejected_inside_transaction) ... ok
+test_access_and_scenario_validation (desk.test_ml.PredictionTests.test_access_and_scenario_validation) ... ok
+test_assignment_only_counts_other_open_work (desk.test_ml.PredictionTests.test_assignment_only_counts_other_open_work) ... ok
+test_estimate_is_optional (desk.test_ml.PredictionTests.test_estimate_is_optional) ... ok
+test_first_completion_survives_reopen (desk.test_ml.PredictionTests.test_first_completion_survives_reopen) ... ok
+test_range_and_no_estimate_do_not_fabricate_predictions (desk.test_ml.PredictionTests.test_range_and_no_estimate_do_not_fabricate_predictions) ... ok
+test_replanning_keeps_original_target_and_inputs (desk.test_ml.PredictionTests.test_replanning_keeps_original_target_and_inputs) ... ok
+test_training_export_whitelists_fields_and_excludes_immature (desk.test_ml.PredictionTests.test_training_export_whitelists_fields_and_excludes_immature) ... ok
+test_unavailable_model_preserves_assignment (desk.test_ml.PredictionTests.test_unavailable_model_preserves_assignment) ... ok
+test_unfinished_and_late_tasks_have_positive_label_only_after_deadline (desk.test_ml.PredictionTests.test_unfinished_and_late_tasks_have_positive_label_only_after_deadline) ... ok
+test_account_pages_need_a_session (desk.test_settings.AccountSettingsTests.test_account_pages_need_a_session) ... ok
+test_calendar_week_start_does_not_redefine_business_days (desk.test_settings.AccountSettingsTests.test_calendar_week_start_does_not_redefine_business_days) ... ok
+test_duplicate_profile_email_keeps_previous_values (desk.test_settings.AccountSettingsTests.test_duplicate_profile_email_keeps_previous_values) ... ok
+test_footer_links_and_signout_location (desk.test_settings.AccountSettingsTests.test_footer_links_and_signout_location) ... ok
+test_login_defaults_and_explicit_destination (desk.test_settings.AccountSettingsTests.test_login_defaults_and_explicit_destination) ... ok
+test_password_change_keeps_current_session (desk.test_settings.AccountSettingsTests.test_password_change_keeps_current_session) ... ok
+test_profile_saves_only_name_and_email (desk.test_settings.AccountSettingsTests.test_profile_saves_only_name_and_email) ... ok
+test_reject_invalid_preference_values (desk.test_settings.AccountSettingsTests.test_reject_invalid_preference_values) ... ok
+test_settings_are_personal_and_cannot_change_permissions (desk.test_settings.AccountSettingsTests.test_settings_are_personal_and_cannot_change_permissions) ... ok
+test_sign_out_is_a_csrf_protected_post (desk.test_settings.AccountSettingsTests.test_sign_out_is_a_csrf_protected_post) ... ok
+test_demo_is_repeatable_without_overwriting_work (desk.tests.SeedTests.test_demo_is_repeatable_without_overwriting_work) ... ok
+test_admin_can_open_user_forms_and_view_history (desk.tests.WorkspaceTests.test_admin_can_open_user_forms_and_view_history) ... ok
+test_approved_leave_cannot_be_cancelled_on_the_start_date (desk.tests.WorkspaceTests.test_approved_leave_cannot_be_cancelled_on_the_start_date) ... ok
+test_calendar_keeps_other_employees_reasons_and_types_private (desk.tests.WorkspaceTests.test_calendar_keeps_other_employees_reasons_and_types_private) ... ok
+test_cycles_in_reporting_chain_are_rejected (desk.tests.WorkspaceTests.test_cycles_in_reporting_chain_are_rejected) ... ok
+test_decisions_are_final_and_pending_can_be_cancelled (desk.tests.WorkspaceTests.test_decisions_are_final_and_pending_can_be_cancelled) ... ok
+test_employee_cannot_review_or_cancel_someone_elses_leave (desk.tests.WorkspaceTests.test_employee_cannot_review_or_cancel_someone_elses_leave) ... ok
+test_full_leave_lifecycle_and_no_double_charge (desk.tests.WorkspaceTests.test_full_leave_lifecycle_and_no_double_charge) ... ok
+test_inactive_user_cannot_sign_in (desk.tests.WorkspaceTests.test_inactive_user_cannot_sign_in) ... ok
+test_invalid_dates_and_zero_workdays (desk.tests.WorkspaceTests.test_invalid_dates_and_zero_workdays) ... ok
+test_login_required (desk.tests.WorkspaceTests.test_login_required) ... ok
+test_manager_assigns_employee_updates_history (desk.tests.WorkspaceTests.test_manager_assigns_employee_updates_history) ... ok
+test_manager_cannot_forge_assignee_from_outside_team (desk.tests.WorkspaceTests.test_manager_cannot_forge_assignee_from_outside_team) ... ok
+test_managers_cannot_approve_other_teams_or_themselves (desk.tests.WorkspaceTests.test_managers_cannot_approve_other_teams_or_themselves) ... ok
+test_no_duplicate_dates_across_leave_types (desk.tests.WorkspaceTests.test_no_duplicate_dates_across_leave_types) ... ok
+test_pages_load_for_each_role (desk.tests.WorkspaceTests.test_pages_load_for_each_role) ... ok
+test_quota_includes_pending_and_resets_next_year (desk.tests.WorkspaceTests.test_quota_includes_pending_and_resets_next_year) ... ok
+test_reducing_allowance_below_reserved_amount_fails (desk.tests.WorkspaceTests.test_reducing_allowance_below_reserved_amount_fails) ... ok
+test_reject_requires_note_releases_days_and_allows_resubmission (desk.tests.WorkspaceTests.test_reject_requires_note_releases_days_and_allows_resubmission) ... ok
+test_rejects_whitespace_reason (desk.tests.WorkspaceTests.test_rejects_whitespace_reason) ... ok
+test_sole_superuser_cannot_queue_unreviewable_request (desk.tests.WorkspaceTests.test_sole_superuser_cannot_queue_unreviewable_request) ... ok
+test_task_comments_are_escaped (desk.tests.WorkspaceTests.test_task_comments_are_escaped) ... ok
+test_unrelated_task_changes_and_editing_by_employee_are_denied (desk.tests.WorkspaceTests.test_unrelated_task_changes_and_editing_by_employee_are_denied) ... ok
+test_unsafe_operations_require_post_and_csrf (desk.tests.WorkspaceTests.test_unsafe_operations_require_post_and_csrf) ... ok
+test_workdays_are_inclusive_and_skip_weekends_and_holidays (desk.tests.WorkspaceTests.test_workdays_are_inclusive_and_skip_weekends_and_holidays) ... ok
+test_no_overwrite (desk.test_final.UpgradeTests.test_no_overwrite) ... ok
+test_unrelated_database_refused (desk.test_final.UpgradeTests.test_unrelated_database_refused) ... ok
+test_chronological_split (desk.test_ml.ExperimentTests.test_chronological_split) ... ok
+test_inadequate_and_single_class_history_refused (desk.test_ml.ExperimentTests.test_inadequate_and_single_class_history_refused) ... ok
+test_replay_held_out_confusion_counts (desk.test_ml.ExperimentTests.test_replay_held_out_confusion_counts) ... ok
+
+Ran 71 tests. OK.
+
+Original ML study verification record follows.
+
+Daymark ML | Verification record | 29 December 2026
+
+Python 3.12, Linux, SQLite, Django 5.2.20, scikit-learn 1.8.0, Chromium.
+Windows batch launch was not tested on a Windows computer.
+All records for tests and model evaluation were fictional.
+
+Application checks
+Clean setup and migration. No uncreated migrations. 61 tests passed.
+Browser check covered the interactive forecast at 1366 and 390 pixels,
+task creation with scores, employee completion and a link back to the calculator.
+
+Database checks
+A copy of each earlier demo database was migrated. The source checksums
+remained unchanged. All compared fields and row counts matched.
+Version 1 retained 7 users, 10 tasks, 9 requests, 16 events and 8 holidays.
+Version 2 retained 8 users, 10 tasks, 10 requests, 17 events, 8 holidays,
+1 registration and 94 shifts. A repeated import into an occupied location
+was refused. The stale-task workflow experiment also passed.
+
+ML checks
+Training regenerated both the shipped model and CSV byte-for-byte on the
+reference machine. The exported models matched scikit-learn probabilities
+within 1e-12 on all 3,000 synthetic rows. The 600 held-out classifications
+matched the recorded confusion matrices. Local training refused zero rows.
+A separate integration check trained and read a local model from 200
+fictional database records. No real staff outcomes have been evaluated.
+
+Django test log
+
+test_approved_leave_blocks_clock_in (desk.test_final.AttendanceTests.test_approved_leave_blocks_clock_in) ... ok
+test_attendance_mutation_requires_post (desk.test_final.AttendanceTests.test_attendance_mutation_requires_post) ... ok
+test_database_rejects_duplicate_attendance (desk.test_final.AttendanceTests.test_database_rejects_duplicate_attendance) ... ok
+test_no_second_shift_or_unmatched_check_out (desk.test_final.AttendanceTests.test_no_second_shift_or_unmatched_check_out) ... ok
+test_open_shift_across_midnight (desk.test_final.AttendanceTests.test_open_shift_across_midnight) ... ok
+test_recorded_check_in_blocks_approval (desk.test_final.AttendanceTests.test_recorded_check_in_blocks_approval) ... ok
+test_server_clock_used_for_own_shift (desk.test_final.AttendanceTests.test_server_clock_used_for_own_shift) ... ok
+test_admin_approval_assigns_manager_and_enables_only_employee (desk.test_final.RegistrationTests.test_admin_approval_assigns_manager_and_enables_only_employee) ... ok
+test_admin_form_cannot_bypass_review (desk.test_final.RegistrationTests.test_admin_form_cannot_bypass_review) ... ok
+test_inactive_manager_and_missing_manager_block_approval (desk.test_final.RegistrationTests.test_inactive_manager_and_missing_manager_block_approval) ... ok
+test_only_administrator_can_decide (desk.test_final.RegistrationTests.test_only_administrator_can_decide) ... ok
+test_rejection_requires_note_and_prevents_late_approval (desk.test_final.RegistrationTests.test_rejection_requires_note_and_prevents_late_approval) ... ok
+test_signup_rejects_duplicate_email (desk.test_final.RegistrationTests.test_signup_rejects_duplicate_email) ... ok
+test_analytics_handles_first_and_last_day_and_closed_shifts (desk.test_final.ReportTests.test_analytics_handles_first_and_last_day_and_closed_shifts) ... ok
+test_csv_escapes_formula_prefix (desk.test_final.ReportTests.test_csv_escapes_formula_prefix) ... ok
+test_csv_scope_manager_employee_and_administrator (desk.test_final.ReportTests.test_csv_scope_manager_employee_and_administrator) ... ok
+test_deadline_alert_before_and_after_approval (desk.test_final.ReportTests.test_deadline_alert_before_and_after_approval) ... ok
+test_month_boundary_and_holiday_excluded (desk.test_final.ReportTests.test_month_boundary_and_holiday_excluded) ... ok
+test_missing_revision_cannot_overwrite (desk.test_final.RevisionTests.test_missing_revision_cannot_overwrite) ... ok
+test_old_comment_cannot_reopen_completed_task (desk.test_final.RevisionTests.test_old_comment_cannot_reopen_completed_task) ... ok
+test_old_edit_cannot_overwrite_a_manager_change (desk.test_final.RevisionTests.test_old_edit_cannot_overwrite_a_manager_change) ... ok
+test_stale_status_rejected_inside_transaction (desk.test_final.RevisionTests.test_stale_status_rejected_inside_transaction) ... ok
+test_access_and_scenario_validation (desk.test_ml.PredictionTests.test_access_and_scenario_validation) ... ok
+test_assignment_only_counts_other_open_work (desk.test_ml.PredictionTests.test_assignment_only_counts_other_open_work) ... ok
+test_estimate_is_optional (desk.test_ml.PredictionTests.test_estimate_is_optional) ... ok
+test_first_completion_survives_reopen (desk.test_ml.PredictionTests.test_first_completion_survives_reopen) ... ok
+test_range_and_no_estimate_do_not_fabricate_predictions (desk.test_ml.PredictionTests.test_range_and_no_estimate_do_not_fabricate_predictions) ... ok
+test_replanning_keeps_original_target_and_inputs (desk.test_ml.PredictionTests.test_replanning_keeps_original_target_and_inputs) ... ok
+test_training_export_whitelists_fields_and_excludes_immature (desk.test_ml.PredictionTests.test_training_export_whitelists_fields_and_excludes_immature) ... ok
+test_unavailable_model_preserves_assignment (desk.test_ml.PredictionTests.test_unavailable_model_preserves_assignment) ... ok
+test_unfinished_and_late_tasks_have_positive_label_only_after_deadline (desk.test_ml.PredictionTests.test_unfinished_and_late_tasks_have_positive_label_only_after_deadline) ... ok
+test_demo_is_repeatable_without_overwriting_work (desk.tests.SeedTests.test_demo_is_repeatable_without_overwriting_work) ... ok
+test_admin_can_open_user_forms_and_view_history (desk.tests.WorkspaceTests.test_admin_can_open_user_forms_and_view_history) ... ok
+test_approved_leave_cannot_be_cancelled_on_the_start_date (desk.tests.WorkspaceTests.test_approved_leave_cannot_be_cancelled_on_the_start_date) ... ok
+test_calendar_keeps_other_employees_reasons_and_types_private (desk.tests.WorkspaceTests.test_calendar_keeps_other_employees_reasons_and_types_private) ... ok
+test_cycles_in_reporting_chain_are_rejected (desk.tests.WorkspaceTests.test_cycles_in_reporting_chain_are_rejected) ... ok
+test_decisions_are_final_and_pending_can_be_cancelled (desk.tests.WorkspaceTests.test_decisions_are_final_and_pending_can_be_cancelled) ... ok
+test_employee_cannot_review_or_cancel_someone_elses_leave (desk.tests.WorkspaceTests.test_employee_cannot_review_or_cancel_someone_elses_leave) ... ok
+test_full_leave_lifecycle_and_no_double_charge (desk.tests.WorkspaceTests.test_full_leave_lifecycle_and_no_double_charge) ... ok
+test_inactive_user_cannot_sign_in (desk.tests.WorkspaceTests.test_inactive_user_cannot_sign_in) ... ok
+test_invalid_dates_and_zero_workdays (desk.tests.WorkspaceTests.test_invalid_dates_and_zero_workdays) ... ok
+test_login_required (desk.tests.WorkspaceTests.test_login_required) ... ok
+test_manager_assigns_employee_updates_history (desk.tests.WorkspaceTests.test_manager_assigns_employee_updates_history) ... ok
+test_manager_cannot_forge_assignee_from_outside_team (desk.tests.WorkspaceTests.test_manager_cannot_forge_assignee_from_outside_team) ... ok
+test_managers_cannot_approve_other_teams_or_themselves (desk.tests.WorkspaceTests.test_managers_cannot_approve_other_teams_or_themselves) ... ok
+test_no_duplicate_dates_across_leave_types (desk.tests.WorkspaceTests.test_no_duplicate_dates_across_leave_types) ... ok
+test_pages_load_for_each_role (desk.tests.WorkspaceTests.test_pages_load_for_each_role) ... ok
+test_quota_includes_pending_and_resets_next_year (desk.tests.WorkspaceTests.test_quota_includes_pending_and_resets_next_year) ... ok
+test_reducing_allowance_below_reserved_amount_fails (desk.tests.WorkspaceTests.test_reducing_allowance_below_reserved_amount_fails) ... ok
+test_reject_requires_note_releases_days_and_allows_resubmission (desk.tests.WorkspaceTests.test_reject_requires_note_releases_days_and_allows_resubmission) ... ok
+test_rejects_whitespace_reason (desk.tests.WorkspaceTests.test_rejects_whitespace_reason) ... ok
+test_sole_superuser_cannot_queue_unreviewable_request (desk.tests.WorkspaceTests.test_sole_superuser_cannot_queue_unreviewable_request) ... ok
+test_task_comments_are_escaped (desk.tests.WorkspaceTests.test_task_comments_are_escaped) ... ok
+test_unrelated_task_changes_and_editing_by_employee_are_denied (desk.tests.WorkspaceTests.test_unrelated_task_changes_and_editing_by_employee_are_denied) ... ok
+test_unsafe_operations_require_post_and_csrf (desk.tests.WorkspaceTests.test_unsafe_operations_require_post_and_csrf) ... ok
+test_workdays_are_inclusive_and_skip_weekends_and_holidays (desk.tests.WorkspaceTests.test_workdays_are_inclusive_and_skip_weekends_and_holidays) ... ok
+test_no_overwrite (desk.test_final.UpgradeTests.test_no_overwrite) ... ok
+test_unrelated_database_refused (desk.test_final.UpgradeTests.test_unrelated_database_refused) ... ok
+test_chronological_split (desk.test_ml.ExperimentTests.test_chronological_split) ... ok
+test_inadequate_and_single_class_history_refused (desk.test_ml.ExperimentTests.test_inadequate_and_single_class_history_refused) ... ok
+test_replay_held_out_confusion_counts (desk.test_ml.ExperimentTests.test_replay_held_out_confusion_counts) ... ok
+
+Ran 61 tests. OK.

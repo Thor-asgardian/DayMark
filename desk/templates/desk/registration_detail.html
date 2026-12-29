@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load ui %}
+{% block content %}
+<a class="back" href="{% url 'registrations' %}">{% icon "back" %} Registrations</a>
+<section class="panel padded narrow stack">
+  <div class="spread wrap"><h2>{{ entry.user.name }}</h2><span class="badge {{ entry.status }}">{{ entry.get_status_display }}</span></div>
+  <div class="pair">
+    <div><small>Username</small>{{ entry.user.username }}</div>
+    <div><small>Email</small>{{ entry.user.email }}</div>
+    <div><small>Department</small>{{ entry.user.department }}</div>
+    <div><small>Job title</small>{{ entry.user.title }}</div>
+  </div>
+  {% if entry.status == "pending" %}
+    <div class="info">Verify these details before granting employee access. Tell the applicant your decision directly.</div>
+    <form method="post" class="stack">{% csrf_token %}{{ form.non_field_errors }}
+      {% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}
+      <div class="inline"><button name="action" value="approve" class="btn primary">{% icon "check" %} Approve</button>
+      <button name="action" value="reject" class="btn danger">Reject</button></div>
+    </form>
+  {% else %}
+    {{ form.non_field_errors }}
+    <div class="info">Reviewed by {{ entry.reviewer.name }} on {{ entry.reviewed_at|date:"j M Y" }}{% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</div>
+  {% endif %}
+</section>
+{% endblock %}

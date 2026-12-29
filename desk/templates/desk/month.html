@@ -1,0 +1,25 @@
+{% load ui %}
+<div class="spread monthbar">
+  <h2><a href="{% url 'calendar' %}?month={{ month|date:'Y-m' }}">{{ month|date:"F Y" }}</a></h2>
+  <div class="inline tight">
+    <a class="square" aria-label="Previous month" href="?month={{ prev|date:'Y-m' }}{% if mini %}#month{% endif %}">{% icon "left" %}</a>
+    <a class="square" aria-label="Next month" href="?month={{ next|date:'Y-m' }}{% if mini %}#month{% endif %}">{% icon "right" %}</a>
+  </div>
+</div>
+<div class="month {% if mini %}mini{% else %}big{% endif %}">
+{% for name in weekdays %}<div class="weekday">{{ name }}</div>{% endfor %}
+{% for week in weeks %}{% for cell in week %}
+<div class="day {% if cell.day.weekday >= 5 %}weekend {% endif %}{% if cell.outside %}outside{% endif %}">
+  {% if mini %}
+    <a class="date {% if cell.day == today %}now{% endif %}" href="{% url 'calendar' %}?month={{ cell.day|date:'Y-m' }}#d{{ cell.day.day }}" title="{{ cell.day|date:'j M' }}{% for type,text in cell.events %} · {{ text }}{% endfor %}">{{ cell.day.day }}</a>
+    <div class="dots">{% for type,text in cell.events|slice:":3" %}<i class="dot {{ type }}"></i>{% endfor %}</div>
+  {% else %}
+    {% if not cell.outside %}
+    <div id="d{{ cell.day.day }}" class="date {% if cell.day == today %}now{% endif %}">{{ cell.day.day }}</div>
+    {% for type,text in cell.events %}<div class="event {{ type }}">{{ text }}</div>{% endfor %}
+    {% endif %}
+  {% endif %}
+</div>
+{% endfor %}{% endfor %}
+</div>
+<div class="legend"><span><i class="dot approved"></i>My leave</span><span><i class="dot away"></i>Team away</span><span><i class="dot holiday"></i>Holiday</span><span><i class="dot pending"></i>Pending</span></div>

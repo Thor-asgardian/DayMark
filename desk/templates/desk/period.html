@@ -1,0 +1,19 @@
+{% load ui %}
+<div class="spread wrap">
+  {% if user.can_manage %}
+  <div class="tabs no-print">
+    <a {% if not team %}class="active"{% endif %} href="?month={{ month|date:'Y-m' }}&amp;scope=mine">My records</a>
+    <a {% if team %}class="active"{% endif %} href="?month={{ month|date:'Y-m' }}&amp;scope=team">{% if user.is_superuser %}Other employees{% else %}My team{% endif %}</a>
+  </div>
+  {% endif %}
+  <div class="inline period">
+    <a class="square no-print" aria-label="Previous month" href="?month={{ previous|date:'Y-m' }}&amp;scope={{ scope }}">{% icon "left" %}</a>
+    <h2>{{ month|date:"F Y" }}</h2>
+    <a class="square no-print" aria-label="Next month" href="?month={{ following|date:'Y-m' }}&amp;scope={{ scope }}">{% icon "right" %}</a>
+  </div>
+  <div class="inline no-print">
+    <a class="btn" href="?month={{ month|date:'Y-m' }}&amp;scope={{ scope }}&amp;export=csv">{% icon "download" %} Export CSV</a>
+    <button type="button" class="btn" data-print>Print / PDF</button>
+  </div>
+</div>
+<div class="print-only">{{ user.name }} · {% if team %}Team records{% else %}Personal records{% endif %} · {{ today|date:"j M Y" }}</div>

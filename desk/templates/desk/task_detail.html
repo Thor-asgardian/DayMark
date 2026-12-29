@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<a class="back" href="{% url 'tasks' %}?scope={% if editable %}team{% else %}mine{% endif %}">{% icon "back" %} Tasks</a>
+<div class="split">
+  <section class="panel padded stack">
+    <div class="spread wrap"><h2>{{ item.title }}</h2>{% if editable %}<a class="link" href="{% url 'edit_task' item.pk %}">{% icon "edit" %} Edit</a>{% endif %}</div>
+    <div class="inline"><span class="badge {{ item.status }}">{{ item.get_status_display }}</span><small>Revision {{ item.revision }}</small></div>
+    <div class="pair">
+      <div><small>Assigned to</small><strong>{{ item.assignee.name }}</strong></div>
+      <div><small>Created by</small><strong>{{ item.creator.name }}</strong></div>
+      <div><small>Due date</small><strong class="{% if item.overdue %}overdue{% endif %}">{{ item.due|date:"j M Y" }}{% if item.overdue %} · Overdue{% endif %}</strong></div>
+      <div><small>Priority</small><strong class="flag {{ item.priority }}">{{ item.get_priority_display }}</strong></div>
+    </div>
+    {% if item.description %}<p class="pre">{{ item.description }}</p>{% endif %}
+    {% include 'desk/plan.html' %}
+    <form class="stack separated" method="post">{% csrf_token %}
+      {{ form.non_field_errors }}{{ form.expected_revision }}{{ form.expected_revision.errors }}
+      {% for field in form.visible_fields %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}
+      <div><button class="btn primary">Save update</button></div>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2>Activity</h2></div>
+    {% for event in events %}<div class="row"><strong>{{ event.actor.name }}</strong><small>{{ event.created_at|date:"j M Y, g:i a" }}</small><p class="pre">{{ event.message }}</p></div>{% endfor %}
+  </section>
+</div>
+{% endblock %}

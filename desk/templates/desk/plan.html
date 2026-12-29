@@ -1,0 +1,17 @@
+{% load ui %}
+{% if item.plan %}
+<section class="plan-score">
+  <h3>Deadline risk at assignment</h3>
+  {% if item.plan.replanned %}
+    <p>The plan changed after assignment. Try a new scenario in Predictions.</p>
+    <a class="plan-link" href="{% url 'predictions' %}">Compare plans {% icon 'arrow' %}</a>
+  {% elif item.plan.forest != None %}
+    <p>Random Forest <strong>{{ item.plan.forest|floatformat:1 }}%</strong> · Logistic regression <strong>{{ item.plan.logistic|floatformat:1 }}%</strong></p>
+    <small>{{ item.plan.workdays }} working day{{ item.plan.workdays|pluralize }} · {{ item.plan.hours }} hours · {{ item.plan.open_tasks }} other open tasks</small>
+    <p>{% if item.plan.source == 'synthetic' %}Synthetic training data · Classroom demonstration only{% else %}Local training data{% endif %}</p>
+    <a class="plan-link" href="{% url 'predictions' %}?workdays={{ item.plan.workdays }}&amp;hours={{ item.plan.hours }}&amp;open_tasks={{ item.plan.open_tasks }}&amp;priority={{ item.plan.priority }}">Try this plan with the current models {% icon 'arrow' %}</a>
+  {% else %}
+    <p>No score available. Predictions require a loaded model, 1–15 working days and up to 12 other open tasks.</p>
+  {% endif %}
+</section>
+{% endif %}

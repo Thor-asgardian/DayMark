@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+{% if reviewing %}<a class="back" href="{% url 'approvals' %}">{% icon "back" %} Approvals</a>{% else %}<a class="back" href="{% url 'leaves' %}">{% icon "back" %} My leave</a>{% endif %}
+<div class="narrow">
+<section class="panel padded stack">
+  <div class="spread wrap"><h2>{{ leave.get_kind_display }}</h2><span class="badge {{ leave.status }}">{{ leave.get_status_display }}</span></div>
+  <div class="pair">
+    <div><small>Employee</small><strong>{{ leave.employee.name }}</strong></div>
+    <div><small>Submitted</small><strong>{{ leave.created_at|date:"j M Y, g:i a" }}</strong></div>
+    <div><small>Dates</small><strong>{% include 'desk/dates.html' %}</strong></div>
+    <div><small>Duration</small><strong>{{ leave.days }} working day{{ leave.days|pluralize }}</strong></div>
+  </div>
+  <div><small>Reason</small><p class="pre">{{ leave.reason }}</p></div>
+  {% if leave.reviewer %}<div class="info"><strong>Reviewed by {{ leave.reviewer.name }}</strong> · {{ leave.reviewed_at|date:"j M Y" }}{% if leave.note %}<p class="pre">{{ leave.note }}</p>{% endif %}</div>{% endif %}
+  {% if leave.cancelled_at %}<p class="muted">Cancelled on {{ leave.cancelled_at|date:"j M Y, g:i a" }}</p>{% endif %}
+  {% if deadlines and leave.status != "rejected" and leave.status != "cancelled" %}
+  <div class="warning-box"><strong>Open tasks due during leave</strong><p>Agree on cover or edit the due dates. Approving leave keeps these tasks assigned.</p>
+  {% for task in deadlines %}<a class="link" href="{% url 'task_detail' task.pk %}">{{ task.due|date:"j M" }} · {{ task.title }} {% icon "arrow" %}</a>{% endfor %}</div>
+  {% endif %}
+  {% if reviewing %}
+    {% if leave.status == "pending" %}
+      <form method="post" class="stack separated">{% csrf_token %}
+        {{ form.non_field_errors }}<label>{{ form.note.label }}{{ form.note }}{{ form.note.errors }}</label>
+        <div class="inline"><button class="btn primary" name="action" value="approve">{% icon 'check' %} Approve</button><button class="btn danger" name="action" value="reject">Reject</button></div>
+      </form>
+    {% else %}{{ form.non_field_errors }}{% endif %}
+  {% elif leave.cancellable %}
+    <form action="{% url 'cancel' leave.pk %}" method="post" data-confirm="Cancel this leave request and restore the reserved days?">{% csrf_token %}
+      <button class="btn danger">Cancel request</button>
+    </form>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

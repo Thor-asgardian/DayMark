@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<section class="hero">
+  <h2>Good {{ greeting }}, {{ user.first_name|default:user.username }}</h2>
+  <p>{% if pending_count %}You have {{ pending_count }} leave request{{ pending_count|pluralize }} to review.{% elif open_count %}You have {{ open_count }} open task{{ open_count|pluralize }} on your list.{% else %}You’re all caught up on tasks.{% endif %}</p>
+  <div class="inline wrap">
+    <a class="btn primary" href="{% url 'request_leave' %}">{% icon "plus" %} Request leave</a>
+    {% if user.can_manage %}<a class="btn" href="{% url 'new_task' %}">Assign task {% icon 'arrow' %}</a>{% endif %}
+  </div>
+</section>
+<div class="dashboard">
+  <div class="stack">
+    <section><div class="spread heading"><h2>Leave balance <span class="year">{{ today.year }}</span></h2><a class="link" href="{% url 'leaves' %}">My leave {% icon "arrow" %}</a></div>
+      {% include "desk/balances.html" %}
+    </section>
+    {% if pending_count %}
+    <section class="panel"><div class="spread heading"><h2>Awaiting approval</h2><a class="link" href="{% url 'approvals' %}">View all {% icon 'arrow' %}</a></div>
+    {% include "desk/leave_rows.html" with items=queue reviewing=True %}</section>
+    {% endif %}
+    <section class="panel">
+      <div class="spread heading"><h2>My tasks <span class="count">{{ open_count }}</span></h2><a class="link" href="{% url 'tasks' %}?scope=mine">View all {% icon "arrow" %}</a></div>
+      <div class="taskrow labels"><span>Task</span><span>Status</span><span>Due</span><span></span></div>
+      {% for task in work %}
+        <a class="taskrow row" href="{% url 'task_detail' task.pk %}">
+          <strong class="inline"><i class="priority {{ task.priority }}" title="{{ task.get_priority_display }} priority"></i>{{ task.title }}</strong>
+          <span class="badge {{ task.status }}">{{ task.get_status_display }}</span>
+          <span class="due{% if task.overdue %} overdue{% endif %}">{% if task.due == today %}Today{% else %}{{ task.due|date:"j M" }}{% endif %}</span>{% icon 'right' %}
+        </a>
+      {% empty %}<p class="empty">No open tasks. Completed work is on the Tasks page.</p>{% endfor %}
+    </section>
+    {% if not pending_count %}
+    <section class="panel">
+      <div class="spread heading"><h2>Recent requests</h2><a class="link" href="{% url 'leaves' %}">View all {% icon 'arrow' %}</a></div>
+      {% include "desk/leave_rows.html" with items=recent %}
+    </section>
+    {% endif %}
+  </div>
+  <div class="stack">
+    <section class="panel" id="month">{% include "desk/month.html" with mini=True %}</section>
+    <section class="panel">
+      <div class="spread heading"><h2>Who’s away</h2><a class="link" aria-label="Open team calendar" href="{% url 'calendar' %}">{% icon 'arrow' %}</a></div>
+      {% for item in upcoming %}
+      <a class="person row" href="{% url 'calendar' %}?month={{ item.start|date:'Y-m' }}#d{{ item.start.day }}">
+        <span class="avatar a{{ item.employee.pk|divisibleby:2 }}">{{ item.employee.initials }}</span>
+        <div><strong>{{ item.employee.name }}</strong><small>{% include 'desk/dates.html' with leave=item %}</small></div>
+        <small>{{ item.days }} day{{ item.days|pluralize }}</small>
+      </a>
+      {% empty %}<p class="empty">No upcoming leave scheduled.</p>{% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<a class="back" href="{% url 'settings' %}">{% icon 'back' %} Settings</a>
+<section class="panel padded stack narrow">
+  <div class="account-person">
+    <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
+    <div><h2>{{ user.name }}</h2><small>{{ user.title|default:user.role }}</small></div>
+  </div>
+  <form class="stack separated" method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="pair">
+      <label>First name {{ form.first_name }}{{ form.first_name.errors }}</label>
+      <label>Last name {{ form.last_name }}{{ form.last_name.errors }}</label>
+    </div>
+    <label>Email address {{ form.email }}{{ form.email.errors }}<small>Your name and email are visible in the team directory.</small></label>
+    <div class="pair separated">
+      <div><small>Username</small>{{ user.username }}</div>
+      <div><small>Role</small>{{ user.role }}</div>
+      <div><small>Department</small>{{ user.department|default:"—" }}</div>
+      <div><small>Reports to</small>{{ user.manager.name|default:"—" }}</div>
+    </div>
+    <div class="inline wrap"><button class="btn primary" type="submit">Save profile</button><a class="btn" href="{% url 'settings' %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}

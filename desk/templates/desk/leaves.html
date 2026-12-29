@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="stack">
+  <div class="spread wrap">
+    <div class="tabs"><a {% if year == today.year %}class="active"{% endif %} href="?year={{ today.year }}">{{ today.year }}</a><a {% if year == next_year %}class="active"{% endif %} href="?year={{ next_year }}">{{ next_year }}</a></div>
+    <a class="btn primary" href="{% url 'request_leave' %}">{% icon "plus" %} Request leave</a>
+  </div>
+  {% include "desk/balances.html" %}
+  <p class="muted">Available days exclude approved and pending requests for {{ year }}.</p>
+  <section class="panel"><div class="heading"><h2>Request history <span class="year">All years</span></h2></div>
+    {% include "desk/leave_rows.html" %}
+  </section>
+</div>
+{% endblock %}

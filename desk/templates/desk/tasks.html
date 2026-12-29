@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<div class="stack">
+  <div class="spread wrap">
+    {% if user.can_manage %}<div class="tabs"><a {% if team %}class="active"{% endif %} href="?scope=team">Team tasks</a><a {% if not team %}class="active"{% endif %} href="?scope=mine">My tasks</a></div>
+    {% else %}<h2>My tasks</h2>{% endif %}
+    {% if user.can_manage %}<a class="btn primary" href="{% url 'new_task' %}">{% icon "plus" %} Assign task</a>{% endif %}
+  </div>
+  <form class="inline search" method="get">
+    <input type="hidden" name="scope" value="{% if team %}team{% else %}mine{% endif %}">
+    <input type="search" aria-label="Search tasks" name="q" value="{{ query }}" placeholder="Search tasks{% if team %} or assignees{% endif %}" maxlength="100">
+    <button class="btn" aria-label="Search">{% icon 'search' %}</button>
+    {% if query %}<a class="link" href="?scope={% if team %}team{% else %}mine{% endif %}">Clear</a>{% endif %}
+  </form>
+  <div class="board">
+    {% for key,label,items in columns %}
+    <section class="lane">
+      <h3 class="inline"><i class="dot {{ key }}"></i>{{ label }} <span class="count">{{ items|length }}</span></h3>
+      {% for task in items %}
+      <a class="panel taskcard" href="{% url 'task_detail' task.pk %}">
+        <div class="spread"><span class="inline flag {{ task.priority }}">{% icon "flag" %} {{ task.get_priority_display }}</span>{% icon "right" %}</div>
+        <h3>{{ task.title }}</h3>
+        {% if task.plan and not task.plan.replanned and task.plan.forest != None and task.status != "done" and not task.overdue %}
+        <small>Initial risk · RF {{ task.plan.forest|floatformat:1 }}% {% if task.plan.source == 'synthetic' %}· Demo{% endif %}</small>
+        {% endif %}
+        <div class="spread wrap">
+          <span class="inline muted"><span class="avatar">{{ task.assignee.initials }}</span>{{ task.assignee.first_name|default:task.assignee.username }}</span>
+          <span class="inline due {% if task.overdue %}overdue{% endif %}">{% icon 'calendar' %}{{ task.due|date:"j M" }}</span>
+        </div>
+      </a>
+      {% empty %}<p class="empty">No tasks here.</p>{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

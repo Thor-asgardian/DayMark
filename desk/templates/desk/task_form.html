@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load ui %}
+{% block content %}
+<a class="back" href="{% url 'tasks' %}">{% icon 'back' %} Tasks</a>
+<section class="narrow panel padded stack">
+  <h2>{% if item %}Edit task{% else %}Assign task{% endif %}</h2>
+  <form method="post" class="stack">{% csrf_token %}
+    {{ form.non_field_errors }}{{ form.expected_revision }}{{ form.expected_revision.errors }}
+    {% for field in form.visible_fields %}<label>{{ field.label }}{% if not field.field.required %} (optional){% endif %}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</label>{% endfor %}
+    <div class="inline"><button class="btn primary">{% if item %}Save changes{% else %}Assign task{% endif %}</button><a class="btn" href="{% url 'tasks' %}">Cancel</a></div>
+  </form>
+</section>
+{% endblock %}
